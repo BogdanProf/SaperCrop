@@ -1,8 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System;
+﻿using System;
 
 namespace MinesweeperWPF.Models
 {
@@ -24,6 +20,7 @@ namespace MinesweeperWPF.Models
             PlaceMines();
             CalculateNumbers();
         }
+
         private void InitializeEmptyBoard()
         {
             for (int y = 0; y < Height; y++)
@@ -34,6 +31,7 @@ namespace MinesweeperWPF.Models
                 }
             }
         }
+
         private void PlaceMines()
         {
             Random rand = new Random();
@@ -51,6 +49,7 @@ namespace MinesweeperWPF.Models
                 }
             }
         }
+
         private void CalculateNumbers()
         {
             for (int y = 0; y < Height; y++)
@@ -70,7 +69,7 @@ namespace MinesweeperWPF.Models
                             int nx = x + dx;
                             int ny = y + dy;
 
-                            if (nx >= 0 && nx < Width && ny >= 0 && ny < Height)
+                            if (IsInsideBoard(nx, ny))
                             {
                                 if (Cells[ny, nx].IsMine) mineCount++;
                             }
@@ -81,6 +80,7 @@ namespace MinesweeperWPF.Models
                 }
             }
         }
+
         public bool IsInsideBoard(int x, int y)
         {
             return x >= 0 && x < Width && y >= 0 && y < Height;

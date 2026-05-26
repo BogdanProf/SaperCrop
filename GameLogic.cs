@@ -1,24 +1,23 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System;
+﻿using System;
 
 namespace MinesweeperWPF.Models
 {
     public class GameLogic
     {
         private GameBoard board;
-        private bool gameActive;
+        private bool isGameActive;
 
-        public bool GameActive => gameActive;
+        public bool IsGameActive => isGameActive;
+        public GameBoard Board => board;
+
         public event Action GameWon;
         public event Action GameLost;
         public event Action<int, int> CellChanged;
+
         public GameLogic(GameBoard board)
         {
             this.board = board;
-            this.gameActive = true;
+            this.isGameActive = true;
         }
 
         public int GetFlagCount()
@@ -36,7 +35,7 @@ namespace MinesweeperWPF.Models
 
         public bool ToggleFlag(int x, int y)
         {
-            if (!gameActive) return false;
+            if (!isGameActive) return false;
             if (!board.IsInsideBoard(x, y)) return false;
 
             Cell cell = board.Cells[y, x];
@@ -50,7 +49,7 @@ namespace MinesweeperWPF.Models
 
         public bool RevealCell(int x, int y)
         {
-            if (!gameActive) return false;
+            if (!isGameActive) return false;
             if (!board.IsInsideBoard(x, y)) return false;
 
             Cell cell = board.Cells[y, x];
@@ -60,7 +59,7 @@ namespace MinesweeperWPF.Models
 
             if (cell.IsMine)
             {
-                gameActive = false;
+                isGameActive = false;
                 CellChanged?.Invoke(x, y);
                 GameLost?.Invoke();
                 return false;
@@ -71,7 +70,7 @@ namespace MinesweeperWPF.Models
 
             if (CheckWin())
             {
-                gameActive = false;
+                isGameActive = false;
                 GameWon?.Invoke();
             }
 
@@ -123,7 +122,7 @@ namespace MinesweeperWPF.Models
         public void Reset(GameBoard newBoard)
         {
             board = newBoard;
-            gameActive = true;
+            isGameActive = true;
 
             for (int y = 0; y < board.Height; y++)
             {
@@ -147,6 +146,26 @@ namespace MinesweeperWPF.Models
                     }
                 }
             }
+        }
+
+        public int GetMinesCount()
+        {
+            return board.TotalMines;
+        }
+
+        public int GetBoardWidth()
+        {
+            return board.Width;
+        }
+
+        public int GetBoardHeight()
+        {
+            return board.Height;
+        }
+
+        public Cell GetCell(int x, int y)
+        {
+            return board.Cells[y, x];
         }
     }
 }
